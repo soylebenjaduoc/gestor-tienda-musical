@@ -1,27 +1,32 @@
-package cl.acordesur.model;
+package com.example.arriendos_fusa.model;
 
 import java.time.Year;
 
 public abstract class Instrumento {
 
+    // Constantes para la lista cerrada de estados (C6)
+    public static final String ESTADO_DISPONIBLE = "Disponible";
+    public static final String ESTADO_ARRENDADO = "Arrendado";
+    public static final String ESTADO_MANTENCION = "En mantención";
+
     // Atributos privados tipados (IE 1.1.1, IE 1.3.1)
-    private final String codigo; // Inmutable una vez creado (C5)
+    private final String codigo; // No editable una vez registrado (C5)
     private String marca;
     private String modelo;
     private int anioFabricacion;
     private double tarifaBaseDiaria;
-    private EstadoInstrumento estado;
-    private Cliente cliente; // Colaboración entre objetos 1:N (C4)
+    private String estado;
+    private Cliente cliente; // Colaboración 1:N (C4)
 
-    // Constructor para registro nuevo (estado inicia en DISPONIBLE según C6)
+    // Constructor para registro nuevo (parte en "Disponible" según C6)
     public Instrumento(String codigo, String marca, String modelo, int anioFabricacion,
                        double tarifaBaseDiaria, Cliente cliente) {
-        this(codigo, marca, modelo, anioFabricacion, tarifaBaseDiaria, EstadoInstrumento.DISPONIBLE, cliente);
+        this(codigo, marca, modelo, anioFabricacion, tarifaBaseDiaria, ESTADO_DISPONIBLE, cliente);
     }
 
-    // Constructor completo sobrecargado (útil al reconstruir objetos desde MySQL)
+    // Constructor completo sobrecargado (para cargar registros desde MySQL)
     public Instrumento(String codigo, String marca, String modelo, int anioFabricacion,
-                       double tarifaBaseDiaria, EstadoInstrumento estado, Cliente cliente) {
+                       double tarifaBaseDiaria, String estado, Cliente cliente) {
         if (codigo == null || !codigo.trim().matches("^INS-\\d{4}$")) {
             throw new IllegalArgumentException("El código debe tener el formato INS-0000 (ej: INS-1024).");
         }
@@ -34,22 +39,20 @@ public abstract class Instrumento {
         setCliente(cliente);
     }
 
-    // Método abstracto polimórfico: cada subclase aplica su regla de cálculo (C2)
+    // Métodos abstractos (C1, C2)
     public abstract double calcularTarifaDiaria();
-
-    // Método abstracto para identificar el subtipo en la TableView (RF2)
     public abstract String getTipo();
 
-    // Sobrecarga de método (IE 1.2.1): calcula tarifa aplicando o no el 10% de descuento (Regla R4)
-    public double calcularTarifaDiaria(boolean aplicarDescuentoCantidad) {
+    // Método sobrecargado para aplicar el descuento del 10% (IE 1.2.1 y Regla R4)
+    public double calcularTarifaDiaria(boolean aplicarDescuento) {
         double tarifa = calcularTarifaDiaria();
-        if (aplicarDescuentoCantidad) {
+        if (aplicarDescuento) {
             return tarifa * 0.90;
         }
         return tarifa;
     }
 
-    // Getters y Setters con validaciones descriptivas (C7, IE 1.5.1)
+    // Getters y Setters con validaciones (C7, IE 1.5.1)
     public String getCodigo() {
         return codigo;
     }
@@ -60,7 +63,7 @@ public abstract class Instrumento {
 
     public void setMarca(String marca) {
         if (marca == null || marca.trim().isEmpty()) {
-            throw new IllegalArgumentException("La marca del instrumento es obligatoria.");
+            throw new IllegalArgumentException("La marca es obligatoria.");
         }
         this.marca = marca.trim();
     }
@@ -71,7 +74,7 @@ public abstract class Instrumento {
 
     public void setModelo(String modelo) {
         if (modelo == null || modelo.trim().isEmpty()) {
-            throw new IllegalArgumentException("El modelo del instrumento es obligatorio.");
+            throw new IllegalArgumentException("El modelo es obligatorio.");
         }
         this.modelo = modelo.trim();
     }
@@ -99,13 +102,15 @@ public abstract class Instrumento {
         this.tarifaBaseDiaria = tarifaBaseDiaria;
     }
 
-    public EstadoInstrumento getEstado() {
+    public String getEstado() {
         return estado;
     }
 
-    public void setEstado(EstadoInstrumento estado) {
-        if (estado == null) {
-            throw new IllegalArgumentException("Debe seleccionar un estado válido para el instrumento.");
+    public void setEstado(String estado) {
+        if (estado == null || (!estado.equals(ESTADO_DISPONIBLE)
+                && !estado.equals(ESTADO_ARRENDADO)
+                && !estado.equals(ESTADO_MANTENCION))) {
+            throw new IllegalArgumentException("El estado debe ser Disponible, Arrendado o En mantención.");
         }
         this.estado = estado;
     }
@@ -116,7 +121,7 @@ public abstract class Instrumento {
 
     public void setCliente(Cliente cliente) {
         if (cliente == null) {
-            throw new IllegalArgumentException("Todo instrumento debe estar asociado a un cliente.");
+            throw new IllegalArgumentException("Debe asociar un cliente al instrumento.");
         }
         this.cliente = cliente;
     }
