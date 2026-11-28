@@ -2,29 +2,24 @@ package com.example.arriendos_fusa.model;
 
 import java.time.Year;
 
-public abstract class Instrumento {
+public abstract class Instrumento implements Asegurable {
 
-    // Constantes para la lista cerrada de estados (C6)
     public static final String ESTADO_DISPONIBLE = "Disponible";
     public static final String ESTADO_ARRENDADO = "Arrendado";
     public static final String ESTADO_MANTENCION = "En mantención";
 
-    // Atributos privados tipados (IE 1.1.1, IE 1.3.1)
-    private final String codigo; // No editable una vez registrado (C5)
+    private final String codigo;
     private String marca;
     private String modelo;
     private int anioFabricacion;
     private double tarifaBaseDiaria;
     private String estado;
-    private Cliente cliente; // Colaboración 1:N (C4)
+    private Cliente cliente;
 
-    // Constructor para registro nuevo (parte en "Disponible" según C6)
-    public Instrumento(String codigo, String marca, String modelo, int anioFabricacion,
-                       double tarifaBaseDiaria, Cliente cliente) {
-        this(codigo, marca, modelo, anioFabricacion, tarifaBaseDiaria, ESTADO_DISPONIBLE, cliente);
+    public Instrumento(String codigo, String marca, String modelo, int anioFabricacion, double tarifaBaseDiaria) {
+        this(codigo, marca, modelo, anioFabricacion, tarifaBaseDiaria, ESTADO_DISPONIBLE, null);
     }
 
-    // Constructor completo sobrecargado (para cargar registros desde MySQL)
     public Instrumento(String codigo, String marca, String modelo, int anioFabricacion,
                        double tarifaBaseDiaria, String estado, Cliente cliente) {
         if (codigo == null || !codigo.trim().matches("^INS-\\d{4}$")) {
@@ -39,20 +34,17 @@ public abstract class Instrumento {
         setCliente(cliente);
     }
 
-    // Métodos abstractos (C1, C2)
     public abstract double calcularTarifaDiaria();
     public abstract String getTipo();
 
-    // Método sobrecargado para aplicar el descuento del 10% (IE 1.2.1 y Regla R4)
-    public double calcularTarifaDiaria(boolean aplicarDescuento) {
+    public double calcularTarifaDiaria(boolean aplicarDescuentoVolumen) {
         double tarifa = calcularTarifaDiaria();
-        if (aplicarDescuento) {
+        if (aplicarDescuentoVolumen) {
             return tarifa * 0.90;
         }
         return tarifa;
     }
 
-    // Getters y Setters con validaciones (C7, IE 1.5.1)
     public String getCodigo() {
         return codigo;
     }
@@ -63,7 +55,7 @@ public abstract class Instrumento {
 
     public void setMarca(String marca) {
         if (marca == null || marca.trim().isEmpty()) {
-            throw new IllegalArgumentException("La marca es obligatoria.");
+            throw new IllegalArgumentException("La marca del instrumento es obligatoria.");
         }
         this.marca = marca.trim();
     }
@@ -74,7 +66,7 @@ public abstract class Instrumento {
 
     public void setModelo(String modelo) {
         if (modelo == null || modelo.trim().isEmpty()) {
-            throw new IllegalArgumentException("El modelo es obligatorio.");
+            throw new IllegalArgumentException("El modelo del instrumento es obligatorio.");
         }
         this.modelo = modelo.trim();
     }
@@ -120,8 +112,8 @@ public abstract class Instrumento {
     }
 
     public void setCliente(Cliente cliente) {
-        if (cliente == null) {
-            throw new IllegalArgumentException("Debe asociar un cliente al instrumento.");
+        if (ESTADO_ARRENDADO.equals(this.estado) && cliente == null) {
+            throw new IllegalArgumentException("Un instrumento arrendado debe tener un cliente asignado.");
         }
         this.cliente = cliente;
     }
