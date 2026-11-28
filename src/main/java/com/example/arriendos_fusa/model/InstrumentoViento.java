@@ -1,8 +1,5 @@
 package com.example.arriendos_fusa.model;
 
-public class InstrumentoViento {
-    package cl.duoc.arriendosfusa.model;
-
     public class InstrumentoViento extends Instrumento {
 
         public static final String MATERIAL_LATON = "Latón";
@@ -79,5 +76,3 @@ public class InstrumentoViento {
             this.afinacion = afinacion;
         }
     }
-
-}

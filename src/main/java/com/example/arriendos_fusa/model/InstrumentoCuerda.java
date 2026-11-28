@@ -1,4 +1,4 @@
-package cl.duoc.arriendosfusa.model;
+package com.example.arriendos_fusa.model;
 
 public class InstrumentoCuerda extends Instrumento {
 
