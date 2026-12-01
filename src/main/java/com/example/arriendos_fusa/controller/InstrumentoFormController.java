@@ -61,8 +61,17 @@ public class InstrumentoFormController {
         );
 
         // Verifica que estos valores coincidan con las validaciones de tu InstrumentoViento.java
-        cmbMaterial.getItems().setAll("Madera", "Metal", "Plástico");
-        cmbAfinacion.getItems().setAll("Do", "Si bemol", "Mi bemol", "Fa");
+        cmbMaterial.getItems().setAll(
+                InstrumentoViento.MATERIAL_LATON,
+                InstrumentoViento.MATERIAL_MADERA,
+                InstrumentoViento.MATERIAL_PLATA
+        );
+
+        cmbAfinacion.getItems().setAll(
+                InstrumentoViento.AFINACION_DO,
+                InstrumentoViento.AFINACION_SI_BEMOL,
+                InstrumentoViento.AFINACION_MI_BEMOL
+        );
 
         cmbTipo.getSelectionModel().selectFirst();
         cmbEstado.getSelectionModel().select(Instrumento.ESTADO_DISPONIBLE);

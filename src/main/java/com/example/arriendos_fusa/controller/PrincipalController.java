@@ -39,7 +39,7 @@ public class PrincipalController {
 
     @FXML private TextField txtBuscar;
     @FXML private Button btnNuevo;
-    @FXML private Button btnArreandar; // Coincide con el fx:id actual en tu FXML
+    @FXML private Button btnArrendar; // Coincide con el fx:id actual en tu FXML
     @FXML private Button btnEditar;
     @FXML private Button btnEliminar;
 

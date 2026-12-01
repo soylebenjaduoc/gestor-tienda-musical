@@ -23,7 +23,6 @@ public class InstrumentoTeclado extends Instrumento {
     @Override
     public double calcularTarifaDiaria() {
         double tarifa = getTarifaBaseDiaria();
-        // Ajusta estos porcentajes si tu rÃºbrica indica otros recargos para Teclado
         if (sensibilidadTacto) {
             tarifa += getTarifaBaseDiaria() * 0.15;
         }
@@ -56,4 +55,8 @@ public class InstrumentoTeclado extends Instrumento {
 
     public boolean isSensibilidadTacto() {
         return sensibilidadTacto;
+    }
+    public void setSensibilidadTacto(boolean sensibilidadTacto) {
+        this.sensibilidadTacto = sensibilidadTacto;
+    }
     }
