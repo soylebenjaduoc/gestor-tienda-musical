@@ -16,25 +16,23 @@ import java.util.List;
 
 public class InstrumentoDAOImpl implements InstrumentoDAO {
 
-    private static final String SELECT_BASE = """
-            SELECT i.codigo, i.tipo, i.marca, i.modelo, i.anio_fabricacion,
-                   i.tarifa_base_diaria, i.estado, i.rut_cliente,
-                   c.rut AS c_rut, c.nombre_completo, c.telefono, c.correo,
-                   ic.cantidad_cuerdas, ic.electroacustico,
-                   iv.material, iv.afinacion
-            FROM instrumento i
-            LEFT JOIN cliente c ON i.rut_cliente = c.rut
-            LEFT JOIN instrumento_cuerda ic ON i.codigo = ic.codigo_instrumento
-            LEFT JOIN instrumento_viento iv ON i.codigo = iv.codigo_instrumento
-            """;
+    private static final String SELECT_BASE =
+            "SELECT i.codigo, i.tipo, i.marca, i.modelo, i.anio_fabricacion, " +
+                    "i.tarifa_base_diaria, i.estado, i.rut_cliente, " +
+                    "c.rut AS c_rut, c.nombre_completo, c.telefono, c.correo, " +
+                    "ic.cantidad_cuerdas, ic.electroacustico, " +
+                    "iv.material, iv.afinacion " +
+                    "FROM instrumento i " +
+                    "LEFT JOIN cliente c ON i.rut_cliente = c.rut " +
+                    "LEFT JOIN instrumento_cuerda ic ON i.codigo = ic.codigo_instrumento " +
+                    "LEFT JOIN instrumento_viento iv ON i.codigo = iv.codigo_instrumento";
 
     @Override
     public boolean insertar(Instrumento instrumento) throws SQLException {
-        String sqlBase = """
-                INSERT INTO instrumento
-                (codigo, tipo, marca, modelo, anio_fabricacion, tarifa_base_diaria, estado, rut_cliente)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """;
+        String sqlBase =
+                "INSERT INTO instrumento " +
+                        "(codigo, tipo, marca, modelo, anio_fabricacion, tarifa_base_diaria, estado, rut_cliente) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         Connection conn = null;
         try {
@@ -77,12 +75,11 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
 
     @Override
     public boolean actualizar(Instrumento instrumento) throws SQLException {
-        String sqlBase = """
-                UPDATE instrumento
-                SET marca = ?, modelo = ?, anio_fabricacion = ?,
-                    tarifa_base_diaria = ?, estado = ?, rut_cliente = ?
-                WHERE codigo = ?
-                """;
+        String sqlBase =
+                "UPDATE instrumento " +
+                        "SET marca = ?, modelo = ?, anio_fabricacion = ?, " +
+                        "tarifa_base_diaria = ?, estado = ?, rut_cliente = ? " +
+                        "WHERE codigo = ?";
 
         Connection conn = null;
         try {
@@ -127,7 +124,6 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
         if (codigo == null || codigo.trim().isEmpty()) {
             return false;
         }
-        // Las tablas hijas se eliminan automÃ¡ticamente por ON DELETE CASCADE
         String sql = "DELETE FROM instrumento WHERE codigo = ?";
         Connection conn = null;
         try {
@@ -184,7 +180,8 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
     }
 
     private int insertarSubtipo(Connection conn, Instrumento instrumento) throws SQLException {
-        if (instrumento instanceof InstrumentoCuerda cuerda) {
+        if (instrumento instanceof InstrumentoCuerda) {
+            InstrumentoCuerda cuerda = (InstrumentoCuerda) instrumento;
             String sql = "INSERT INTO instrumento_cuerda (codigo_instrumento, cantidad_cuerdas, electroacustico) VALUES (?, ?, ?)";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, cuerda.getCodigo());
@@ -192,7 +189,8 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
                 ps.setBoolean(3, cuerda.isElectroacustico());
                 return ps.executeUpdate();
             }
-        } else if (instrumento instanceof InstrumentoViento viento) {
+        } else if (instrumento instanceof InstrumentoViento) {
+            InstrumentoViento viento = (InstrumentoViento) instrumento;
             String sql = "INSERT INTO instrumento_viento (codigo_instrumento, material, afinacion) VALUES (?, ?, ?)";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, viento.getCodigo());
@@ -205,7 +203,8 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
     }
 
     private int actualizarSubtipo(Connection conn, Instrumento instrumento) throws SQLException {
-        if (instrumento instanceof InstrumentoCuerda cuerda) {
+        if (instrumento instanceof InstrumentoCuerda) {
+            InstrumentoCuerda cuerda = (InstrumentoCuerda) instrumento;
             String sql = "UPDATE instrumento_cuerda SET cantidad_cuerdas = ?, electroacustico = ? WHERE codigo_instrumento = ?";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, cuerda.getCantidadCuerdas());
@@ -213,7 +212,8 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
                 ps.setString(3, cuerda.getCodigo());
                 return ps.executeUpdate();
             }
-        } else if (instrumento instanceof InstrumentoViento viento) {
+        } else if (instrumento instanceof InstrumentoViento) {
+            InstrumentoViento viento = (InstrumentoViento) instrumento;
             String sql = "UPDATE instrumento_viento SET material = ?, afinacion = ? WHERE codigo_instrumento = ?";
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, viento.getMaterial());
