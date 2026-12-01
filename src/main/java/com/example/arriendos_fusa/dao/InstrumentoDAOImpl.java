@@ -4,6 +4,7 @@ import com.example.arriendos_fusa.conexion.ConexionBD;
 import com.example.arriendos_fusa.model.Cliente;
 import com.example.arriendos_fusa.model.Instrumento;
 import com.example.arriendos_fusa.model.InstrumentoCuerda;
+import com.example.arriendos_fusa.model.InstrumentoTeclado;
 import com.example.arriendos_fusa.model.InstrumentoViento;
 
 import java.sql.Connection;
@@ -21,11 +22,13 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
                     "i.tarifa_base_diaria, i.estado, i.rut_cliente, " +
                     "c.rut AS c_rut, c.nombre_completo, c.telefono, c.correo, " +
                     "ic.cantidad_cuerdas, ic.electroacustico, " +
-                    "iv.material, iv.afinacion " +
+                    "iv.material, iv.afinacion, " +
+                    "it.cantidad_teclas, it.sensibilidad_tacto " +
                     "FROM instrumento i " +
                     "LEFT JOIN cliente c ON i.rut_cliente = c.rut " +
                     "LEFT JOIN instrumento_cuerda ic ON i.codigo = ic.codigo_instrumento " +
-                    "LEFT JOIN instrumento_viento iv ON i.codigo = iv.codigo_instrumento";
+                    "LEFT JOIN instrumento_viento iv ON i.codigo = iv.codigo_instrumento " +
+                    "LEFT JOIN instrumento_teclado it ON i.codigo = it.codigo_instrumento";
 
     @Override
     public boolean insertar(Instrumento instrumento) throws SQLException {
@@ -198,6 +201,15 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
                 ps.setString(3, viento.getAfinacion());
                 return ps.executeUpdate();
             }
+        } else if (instrumento instanceof InstrumentoTeclado) {
+            InstrumentoTeclado teclado = (InstrumentoTeclado) instrumento;
+            String sql = "INSERT INTO instrumento_teclado (codigo_instrumento, cantidad_teclas, sensibilidad_tacto) VALUES (?, ?, ?)";
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, teclado.getCodigo());
+                ps.setInt(2, teclado.getCantidadTeclas());
+                ps.setBoolean(3, teclado.isSensibilidadTacto());
+                return ps.executeUpdate();
+            }
         }
         throw new IllegalArgumentException("Tipo de instrumento no soportado: " + instrumento.getClass().getSimpleName());
     }
@@ -219,6 +231,15 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
                 ps.setString(1, viento.getMaterial());
                 ps.setString(2, viento.getAfinacion());
                 ps.setString(3, viento.getCodigo());
+                return ps.executeUpdate();
+            }
+        } else if (instrumento instanceof InstrumentoTeclado) {
+            InstrumentoTeclado teclado = (InstrumentoTeclado) instrumento;
+            String sql = "UPDATE instrumento_teclado SET cantidad_teclas = ?, sensibilidad_tacto = ? WHERE codigo_instrumento = ?";
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setInt(1, teclado.getCantidadTeclas());
+                ps.setBoolean(2, teclado.isSensibilidadTacto());
+                ps.setString(3, teclado.getCodigo());
                 return ps.executeUpdate();
             }
         }
@@ -256,6 +277,12 @@ public class InstrumentoDAOImpl implements InstrumentoDAO {
                     codigo, marca, modelo, anio, tarifaBase, estado, cliente,
                     rs.getString("material"),
                     rs.getString("afinacion")
+            );
+        } else if ("Teclado".equalsIgnoreCase(tipo)) {
+            return new InstrumentoTeclado(
+                    codigo, marca, modelo, anio, tarifaBase, estado, cliente,
+                    rs.getInt("cantidad_teclas"),
+                    rs.getBoolean("sensibilidad_tacto")
             );
         }
         throw new SQLException("Tipo de instrumento desconocido en base de datos: " + tipo);
