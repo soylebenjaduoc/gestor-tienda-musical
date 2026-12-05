@@ -1,0 +1,198 @@
+/* ===== Base general ===== */
+.root {
+    -fx-font-family: "Segoe UI", "System", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #0F172A;
+}
+
+.fondo-app {
+    -fx-background-color: #F4F6F9;
+}
+
+.fondo-modal {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1;
+}
+
+/* ===== Contenedores / Tarjetas ===== */
+.tarjeta {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+/* ===== Tipografía y etiquetas ===== */
+.titulo-vista {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.etiqueta-secundaria {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748B;
+}
+
+.etiqueta-error {
+    -fx-text-fill: #DC2626;
+    -fx-font-weight: bold;
+}
+
+.etiqueta-exito {
+    -fx-text-fill: #16A34A;
+    -fx-font-weight: bold;
+}
+
+.indicador-resumen {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+/* ===== Botones ===== */
+.button {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 6 14 6 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.14), 5, 0.15, 0, 2);
+}
+
+.button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+
+.btn-primario {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #1D4ED8;
+}
+
+.btn-primario:pressed {
+    -fx-background-color: #1E40AF;
+}
+
+.btn-secundario {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #1E293B;
+}
+
+.btn-secundario:hover {
+    -fx-background-color: #CBD5E1;
+}
+
+.btn-secundario:pressed {
+    -fx-background-color: #94A3B8;
+}
+
+.btn-peligro {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #B91C1C;
+}
+
+.btn-peligro:pressed {
+    -fx-background-color: #991B1B;
+}
+
+/* ===== Campos de texto y ComboBox ===== */
+.text-field, .combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-prompt-text-fill: #94A3B8;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #2563EB;
+    -fx-border-width: 1.5;
+}
+
+.text-field:disabled, .combo-box:disabled {
+    -fx-background-color: #F1F5F9;
+    -fx-opacity: 0.8;
+}
+
+/* ===== Tablas ===== */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-table-cell-border-color: #E2E8F0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #E2E8F0 #CBD5E1 transparent;
+    -fx-size: 34px;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-cell-size: 30px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F8FAFC;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #EFF6FF;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #DBEAFE;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #0F172A;
+    -fx-font-weight: bold;
+}
+
+/* ===== Paneles TitledPane (Formulario Instrumento) ===== */
+.titled-pane > .title {
+    -fx-background-color: #F1F5F9;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6 6 0 0;
+    -fx-background-radius: 6 6 0 0;
+    -fx-font-weight: bold;
+}
+
+.titled-pane > .content {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 0 0 6 6;
+    -fx-background-radius: 0 0 6 6;
+}
