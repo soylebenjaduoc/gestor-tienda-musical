@@ -23,17 +23,24 @@
             <Label styleClass="titulo-vista" text="Nuevo Arriendo de Instrumentos" />
          </children>
       </HBox>
-      <HBox alignment="CENTER_LEFT" prefHeight="54.0" prefWidth="200.0" spacing="10.0" styleClass="tarjeta" VBox.vgrow="NEVER">
+
+      <!-- CAMBIO 1: Tarjeta de cliente dividida en 2 filas para que nada se corte -->
+      <VBox spacing="8.0" styleClass="tarjeta" VBox.vgrow="NEVER">
          <padding>
-            <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+            <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
          </padding>
          <children>
-            <Label styleClass="subtitulo" text="Cliente:" />
-            <ComboBox fx:id="cbCliente" maxWidth="1.7976931348623157E308" onAction="#seleccionarCliente" prefHeight="32.0" prefWidth="150.0" HBox.hgrow="ALWAYS" />
-            <Button fx:id="btnNuevoCliente" mnemonicParsing="false" onAction="#abrirNuevoCliente" prefHeight="32.0" styleClass="btn-secundario" text="+ Nuevo Cliente" />
-            <Label fx:id="lblArrendadosPrevios" styleClass="etiqueta-secundaria" text="Instrumentos ya arrendados por este cliente: 0" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label minWidth="-Infinity" styleClass="subtitulo" text="Cliente:" />
+                  <ComboBox fx:id="cbCliente" maxWidth="1.7976931348623157E308" onAction="#seleccionarCliente" prefHeight="32.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnNuevoCliente" minWidth="-Infinity" mnemonicParsing="false" onAction="#abrirNuevoCliente" prefHeight="32.0" styleClass="btn-secundario" text="+ Nuevo Cliente" />
+               </children>
+            </HBox>
+            <Label fx:id="lblArrendadosPrevios" styleClass="etiqueta-secundaria" text="Instrumentos ya arrendados por este cliente: 0" wrapText="true" />
          </children>
-      </HBox>
+      </VBox>
+
       <VBox spacing="8.0" styleClass="tarjeta">
          <padding>
             <Insets bottom="12.0" left="12.0" right="12.0" top="10.0" />
@@ -43,7 +50,8 @@
             <TableView fx:id="tablaStock" minHeight="250.0" prefHeight="250.0" prefWidth="200.0">
                <columns>
                   <TableColumn fx:id="colSeleccionar" maxWidth="55.0" prefWidth="45.0" text="Sel" />
-                  <TableColumn fx:id="colCodigo" prefWidth="95.0" text="CÃ³digo" />
+                  <!-- CAMBIO 2: Tildecitación corregida en "Código" -->
+                  <TableColumn fx:id="colCodigo" prefWidth="95.0" text="Código" />
                   <TableColumn fx:id="colTipo" prefWidth="95.0" text="Tipo" />
                   <TableColumn fx:id="colMarcaModelo" prefWidth="230.0" text="Marca / Modelo" />
                   <TableColumn fx:id="colTarifa" prefWidth="115.0" text="Tarifa Diaria" />
@@ -52,7 +60,8 @@
                   <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                </columnResizePolicy>
             </TableView>
-            <Label fx:id="lblDescuento" styleClass="etiqueta-exito" />
+            <!-- CAMBIO 3: Salto de línea habilitado para mensajes largos -->
+            <Label fx:id="lblDescuento" styleClass="etiqueta-exito" wrapText="true" />
          </children>
       </VBox>
       <HBox alignment="CENTER_LEFT" prefHeight="46.0" prefWidth="200.0" spacing="15.0" styleClass="tarjeta">
@@ -70,8 +79,8 @@
             <Insets top="4.0" />
          </VBox.margin>
          <children>
-            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#cancelar" prefHeight="34.0" prefWidth="95.0" styleClass="btn-secundario" text="Cancelar" />
-            <Button fx:id="btnConfirmar" mnemonicParsing="false" onAction="#confirmarArriendo" prefHeight="34.0" prefWidth="155.0" styleClass="btn-primario" text="Confirmar Arriendo" />
+            <Button fx:id="btnCancelar" minWidth="-Infinity" mnemonicParsing="false" onAction="#cancelar" prefHeight="34.0" prefWidth="95.0" styleClass="btn-secundario" text="Cancelar" />
+            <Button fx:id="btnConfirmar" minWidth="-Infinity" mnemonicParsing="false" onAction="#confirmarArriendo" prefHeight="34.0" prefWidth="155.0" styleClass="btn-primario" text="Confirmar Arriendo" />
          </children>
       </HBox>
    </children>

@@ -39,7 +39,7 @@
             </HBox>
             <TableView fx:id="tablaInstrumentos" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                <columns>
-                  <TableColumn fx:id="colCodigo" prefWidth="75.0" text="CÃ³digo" />
+                  <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Código" />
                   <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
                   <TableColumn fx:id="colMarcaModelo" prefWidth="75.0" text="Marca/Modelo" />
                   <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
