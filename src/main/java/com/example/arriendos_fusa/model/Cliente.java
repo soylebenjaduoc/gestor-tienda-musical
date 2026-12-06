@@ -11,7 +11,7 @@ public class Cliente {
 
     public Cliente(String rut, String nombreCompleto, String telefono, String correo) {
         if (rut == null || !rut.trim().matches("^\\d{1,2}\\.?\\d{3}\\.?\\d{3}-[0-9kK]$")) {
-            throw new IllegalArgumentException("El RUT debe tener un formato válido (ej: 18.456.789-0 o 18456789-0).");
+            throw new IllegalArgumentException("El RUT debe tener un formato válido (ej: 18.456.789-K)");
         }
         this.rut = rut.trim().toUpperCase();
         setNombreCompleto(nombreCompleto);
