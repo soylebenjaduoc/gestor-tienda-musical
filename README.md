@@ -43,17 +43,15 @@ El esquema relacional está normalizado en 3FN mediante herencia por subtablas:
 * `instrumento`: atributos comunes e inventario general (`PK: codigo`, `FK nullable: rut_cliente` con `ON UPDATE CASCADE` y `ON DELETE SET NULL`).
 * `instrumento_cuerda`, `instrumento_viento` e `instrumento_teclado`: atributos específicos por subtipo (`PK = FK: codigo_instrumento` con `ON DELETE CASCADE`).
 
-> 📄 **Script SQL:** `[ruta/al/script.sql]`  
-> 🗺️ **Modelo Entidad-Relación (MER):** `[ruta/al/MER_Examen.png]`
-
+> 📄 **Script SQL:** `gestor-tienda-musical/`  
 ---
 
 ## 🛠️ Tecnologías utilizadas
 
-* **Lenguaje:** Java `[ej. 21]`
+* **Lenguaje:** Java `21`
 * **Interfaz gráfica:** JavaFX + Scene Builder + CSS
-* **Base de datos:** MySQL `[ej. 8.x]` + MySQL Connector/J (JDBC)
-* **Gestor de dependencias:** `[Maven / Gradle]`
+* **Base de datos:** MySQL `8.4.0` + MySQL Connector/J (JDBC)
+* **Gestor de dependencias:** `Maven`
 * **Control de versiones:** Git y GitHub
 
 ---
